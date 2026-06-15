@@ -8,7 +8,7 @@ const techs = [
 
 export default function TechStack() {
     return (
-        <section id="stack" style={{ padding: '80px 0', overflow: 'hidden', background: '#050505' }}>
+        <section id="stack" style={{ padding: '80px 0', overflow: 'hidden', background: '#000000', borderTop: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
             <div className="container" style={{ textAlign: 'center', marginBottom: '40px' }}>
                 <motion.p
                     initial={{ opacity: 0 }}
@@ -31,18 +31,18 @@ export default function TechStack() {
                             fontSize: '3rem',
                             fontWeight: 800,
                             color: 'transparent',
-                            WebkitTextStroke: '2px rgba(255,255,255,0.2)',
+                            WebkitTextStroke: '2px rgba(255,255,255,0.08)',
                             fontFamily: 'sans-serif',
                             cursor: 'default',
-                            transition: 'color 0.3s'
+                            transition: 'all 0.3s'
                         }}
                             onMouseOver={(e) => {
-                                e.target.style.color = 'var(--accent-color)';
-                                e.target.style.WebkitTextStroke = '2px var(--accent-color)';
+                                e.target.style.color = 'var(--primary-color)';
+                                e.target.style.WebkitTextStroke = '2px var(--primary-color)';
                             }}
                             onMouseOut={(e) => {
                                 e.target.style.color = 'transparent';
-                                e.target.style.WebkitTextStroke = '2px rgba(255,255,255,0.2)';
+                                e.target.style.WebkitTextStroke = '2px rgba(255,255,255,0.08)';
                             }}
                         >
                             {tech}

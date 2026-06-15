@@ -23,17 +23,17 @@ export default function Navbar() {
     ];
 
     return (
-        <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-black/80 backdrop-blur-md py-4' : 'bg-transparent py-6'}`}
+        <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-black py-4' : 'bg-transparent py-6'}`}
             style={{
                 position: 'fixed',
                 top: 0,
                 left: 0,
                 right: 0,
-                backgroundColor: scrolled ? 'rgba(5, 5, 5, 0.8)' : 'transparent',
-                backdropFilter: scrolled ? 'blur(10px)' : 'none',
+                backgroundColor: scrolled ? '#000000' : 'transparent',
+                backdropFilter: 'none',
                 padding: scrolled ? '15px 0' : '25px 0',
                 transition: 'all 0.3s ease',
-                borderBottom: scrolled ? '1px solid rgba(255,255,255,0.05)' : 'none'
+                borderBottom: scrolled ? '1px solid var(--border-color)' : 'none'
             }}>
             <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <a href="#" className="logo" style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.5rem', fontWeight: 'bold', color: 'white' }}>
@@ -47,7 +47,7 @@ export default function Navbar() {
                             key={link.name}
                             href={link.href}
                             style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', transition: 'color 0.2s' }}
-                            onMouseOver={(e) => e.target.style.color = 'white'}
+                            onMouseOver={(e) => e.target.style.color = 'var(--primary-color)'}
                             onMouseOut={(e) => e.target.style.color = 'var(--text-secondary)'}
                         >
                             {link.name}
@@ -71,9 +71,9 @@ export default function Navbar() {
                         className="mobile-menu"
                         style={{
                             overflow: 'hidden',
-                            background: 'rgba(5, 5, 5, 0.95)',
-                            backdropFilter: 'blur(10px)',
-                            borderBottom: '1px solid rgba(255,255,255,0.05)'
+                            background: '#000000',
+                            backdropFilter: 'none',
+                            borderBottom: '1px solid var(--border-color)'
                         }}
                     >
                         <div className="container" style={{ display: 'flex', flexDirection: 'column', padding: '20px 0' }}>
@@ -86,7 +86,7 @@ export default function Navbar() {
                                         color: 'white',
                                         fontSize: '1.2rem',
                                         padding: '15px 0',
-                                        borderBottom: '1px solid rgba(255,255,255,0.05)',
+                                        borderBottom: '1px solid var(--border-color)',
                                         textAlign: 'center'
                                     }}
                                 >

@@ -4,32 +4,32 @@ import { Layout, Smartphone, Globe, Code, Database, Newspaper, ShieldCheck, Cpu,
 
 const services = [
     {
-        icon: <Database size={40} color="var(--secondary-color)" />,
+        icon: <Database size={36} color="var(--primary-color)" />,
         title: "Software a Medida",
         desc: "Sistemas de gestión empresarial (ERP, CRM) personalizados y adaptados a los flujos de trabajo de tu negocio."
     },
     {
-        icon: <Code size={40} color="#ec4899" />,
+        icon: <Code size={36} color="var(--primary-color)" />,
         title: "Desarrollo de Apps Web",
         desc: "Aplicaciones web progresivas (PWA) y SPAs interactivas utilizando tecnologías modernas como React y Vue."
     },
     {
-        icon: <Newspaper size={40} color="var(--accent-color)" />,
+        icon: <Newspaper size={36} color="var(--primary-color)" />,
         title: "Portales de Noticias",
         desc: "Sitios web para medios de comunicación, optimizados para SEO y alto tráfico, auto-administrables."
     },
     {
-        icon: <ShieldCheck size={40} color="#10b981" />,
+        icon: <ShieldCheck size={36} color="var(--primary-color)" />,
         title: "Auditoría de Sistemas",
         desc: "Evaluación exhaustiva de seguridad, rendimiento y calidad de código de tus plataformas existentes."
     },
     {
-        icon: <Headphones size={40} color="#f59e0b" />,
+        icon: <Headphones size={36} color="var(--primary-color)" />,
         title: "Asesoría Tecnológica",
         desc: "Consultoría experta para transformación digital, elección de infraestructura y arquitectura de software."
     },
     {
-        icon: <Cpu size={40} color="#6366f1" />,
+        icon: <Cpu size={36} color="var(--primary-color)" />,
         title: "Mantenimiento de PC",
         desc: "Soporte técnico, mantenimiento preventivo y correctivo de equipos de computación para empresas."
     }
@@ -37,7 +37,7 @@ const services = [
 
 export default function Services() {
     return (
-        <section id="services" className="section" style={{ position: 'relative' }}>
+        <section id="services" className="section" style={{ position: 'relative', background: '#000000' }}>
             <div className="container">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -46,8 +46,8 @@ export default function Services() {
                     transition={{ duration: 0.6 }}
                     style={{ textAlign: 'center', marginBottom: '60px' }}
                 >
-                    <span style={{ color: 'var(--primary-color)', fontWeight: 600, letterSpacing: '1px' }}>QUÉ HACEMOS</span>
-                    <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', marginTop: '10px' }}>Soluciones Integrales</h2>
+                    <span style={{ color: 'var(--primary-color)', fontWeight: 600, letterSpacing: '3px', fontSize: '0.85rem', textTransform: 'uppercase' }}>QUÉ HACEMOS</span>
+                    <h2 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)', fontWeight: 700, marginTop: '10px', letterSpacing: '-0.02em' }}>Soluciones Integrales</h2>
                 </motion.div>
 
                 <div style={{
@@ -63,22 +63,17 @@ export default function Services() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
-                            whileHover={{ y: -10 }}
+                            whileHover={{ y: -5 }}
                         >
                             <div style={{
-                                marginBottom: '25px',
-                                background: 'rgba(255,255,255,0.05)',
-                                width: '80px',
-                                height: '80px',
-                                borderRadius: '50%',
+                                marginBottom: '20px',
                                 display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center'
+                                alignItems: 'center'
                             }}>
                                 {service.icon}
                             </div>
-                            <h3 style={{ fontSize: '1.5rem', marginBottom: '15px' }}>{service.title}</h3>
-                            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6 }}>{service.desc}</p>
+                            <h3 style={{ fontSize: '1.4rem', fontWeight: 600, marginBottom: '15px', letterSpacing: '-0.01em' }}>{service.title}</h3>
+                            <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '0.95rem' }}>{service.desc}</p>
                         </motion.div>
                     ))}
                 </div>

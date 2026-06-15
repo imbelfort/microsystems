@@ -12,79 +12,14 @@ export default function Hero() {
             position: 'relative',
             overflow: 'hidden'
         }}>
-            {/* Background Glow */}
-            <motion.div
-                animate={{
-                    scale: [1, 1.2, 1],
-                    opacity: [0.2, 0.3, 0.2],
-                }}
-                transition={{
-                    duration: 8,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                }}
-                style={{
-                    position: 'absolute',
-                    top: '-10%',
-                    left: '10%',
-                    width: '500px',
-                    height: '500px',
-                    background: 'var(--primary-color)',
-                    filter: 'blur(120px)',
-                    opacity: 0.2,
-                    borderRadius: '50%'
-                }}
-            />
-            <motion.div
-                animate={{
-                    scale: [1, 1.1, 1],
-                    opacity: [0.1, 0.2, 0.1],
-                }}
-                transition={{
-                    duration: 10,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 1
-                }}
-                style={{
-                    position: 'absolute',
-                    bottom: '0%',
-                    right: '0%',
-                    width: '600px',
-                    height: '600px',
-                    background: 'var(--secondary-color)',
-                    filter: 'blur(120px)',
-                    opacity: 0.2,
-                    borderRadius: '50%'
-                }}
-            />
-
             <div className="container" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                 >
-                    <motion.span
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.2 }}
-                        style={{
-                            display: 'inline-block',
-                            padding: '6px 16px',
-                            borderRadius: '20px',
-                            background: 'rgba(255,255,255,0.03)',
-                            border: '1px solid rgba(255,255,255,0.1)',
-                            fontSize: '0.9rem',
-                            marginBottom: '24px',
-                            color: 'var(--accent-color)',
-                            fontWeight: 500
-                        }}>
-                        MicroSystems • Santa Cruz de la Sierra, Bolivia
-                    </motion.span>
-
                     <h1 style={{
-                        fontSize: 'clamp(3rem, 5vw, 5rem)',
+                        fontSize: 'clamp(3rem, 5vw, 5.5rem)',
                         fontWeight: 700,
                         lineHeight: 1.1,
                         marginBottom: '24px',
@@ -109,8 +44,8 @@ export default function Hero() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
                     >
                         Cotizar Proyecto
                     </motion.a>

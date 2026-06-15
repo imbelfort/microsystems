@@ -32,7 +32,7 @@ const projects = [
 
 export default function Portfolio() {
     return (
-        <section id="portfolio" className="section" style={{ background: '#0a0a0a' }}>
+        <section id="portfolio" className="section" style={{ background: '#000000', borderTop: '1px solid var(--border-color)' }}>
             <div className="container">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -41,8 +41,8 @@ export default function Portfolio() {
                     transition={{ duration: 0.6 }}
                     style={{ textAlign: 'center', marginBottom: '60px' }}
                 >
-                    <span style={{ color: 'var(--accent-color)', fontWeight: 600, letterSpacing: '1px' }}>NUESTRO TRABAJO</span>
-                    <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', marginTop: '10px' }}>Proyectos Destacados</h2>
+                    <span style={{ color: 'var(--primary-color)', fontWeight: 600, letterSpacing: '3px', fontSize: '0.85rem', textTransform: 'uppercase' }}>NUESTRO TRABAJO</span>
+                    <h2 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)', fontWeight: 700, marginTop: '10px', letterSpacing: '-0.02em' }}>Proyectos Destacados</h2>
                 </motion.div>
 
                 <div style={{
@@ -57,11 +57,11 @@ export default function Portfolio() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="card"
-                            initial={{ opacity: 0, scale: 0.9 }}
+                            initial={{ opacity: 0, scale: 0.95 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
-                            whileHover={{ y: -10, borderColor: 'var(--primary-color)' }}
+                            whileHover={{ y: -5 }}
                             style={{
                                 textDecoration: 'none',
                                 color: 'white',
@@ -74,13 +74,13 @@ export default function Portfolio() {
                             }}
                         >
                             <div style={{ position: 'absolute', top: 0, right: 0, padding: '20px', opacity: 0.5 }}>
-                                <ExternalLink size={24} />
+                                <ExternalLink size={20} />
                             </div>
 
                             <div style={{ marginTop: 'auto' }}>
                                 <span style={{
-                                    color: 'var(--accent-color)',
-                                    fontSize: '0.85rem',
+                                    color: 'var(--primary-color)',
+                                    fontSize: '0.8rem',
                                     textTransform: 'uppercase',
                                     letterSpacing: '1px',
                                     display: 'block',
@@ -88,7 +88,7 @@ export default function Portfolio() {
                                 }}>
                                     {project.category}
                                 </span>
-                                <h3 style={{ fontSize: '1.5rem', fontWeight: 700 }}>{project.name}</h3>
+                                <h3 style={{ fontSize: '1.4rem', fontWeight: 600, letterSpacing: '-0.01em' }}>{project.name}</h3>
                                 <p style={{ color: 'var(--text-secondary)', marginTop: '5px', fontSize: '0.9rem' }}>{project.url.replace('https://', '')}</p>
                             </div>
                         </motion.a>
