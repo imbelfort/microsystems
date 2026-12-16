@@ -1,26 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Sun, Moon } from 'lucide-react';
 import logo from '../assets/logomicrosystems.png';
+import { usePreferences } from '../context/PreferencesContext';
 
-export default function Navbar() {
+export default function Navbar({ onNavigateSection }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { isDark, toggleTheme, lang, setLang, t } = usePreferences();
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 30);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { name: 'Inicio', href: '#hero' },
-    { name: 'Servicios', href: '#services' },
-    { name: 'Planes', href: '#planes' },
-    { name: 'Proyectos Reales', href: '#portfolio' },
-    { name: 'Contacto', href: '#contact' },
+    { name: t('Inicio', 'Home'), href: '#hero' },
+    { name: t('Soluciones', 'Solutions'), href: '#services' },
+    { name: t('Portafolio', 'Portfolio'), href: '#portfolio' },
+    { name: t('Nosotros', 'About'), href: '#nosotros' },
+    { name: t('Contacto', 'Contact'), href: '#contact' },
   ];
 
   return (
@@ -31,151 +32,268 @@ export default function Navbar() {
         left: 0,
         right: 0,
         zIndex: 100,
-        backgroundColor: scrolled ? 'rgba(8, 10, 15, 0.92)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(14px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid transparent',
-        transition: 'all 0.25s ease',
-        padding: scrolled ? '14px 0' : '22px 0',
+        backgroundColor: scrolled ? 'var(--nav-bg-scrolled)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(10px)' : 'none',
+        borderBottom: scrolled ? '1px solid var(--surface-border)' : '1px solid transparent',
+        transition: 'background-color 0.2s ease, border-color 0.2s ease, padding 0.2s ease',
+        padding: scrolled ? '12px 0' : '18px 0',
       }}
     >
-      <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        {/* Microsystems Brand with Official Globe & Red Arrow Logo */}
+      <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
+        {/* Microsystems Brand */}
         <a
           href="#hero"
-          style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}
+          onClick={() => onNavigateSection && onNavigateSection('#hero')}
+          style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', flexShrink: 0 }}
         >
           <img
             src={logo}
             alt="Microsystems Logo"
-            style={{
-              height: '42px',
-              width: 'auto',
-              filter: 'drop-shadow(0 2px 8px rgba(230, 0, 40, 0.4))',
-              transition: 'transform 0.2s',
-            }}
-            onMouseOver={(e) => (e.currentTarget.style.transform = 'scale(1.06)')}
-            onMouseOut={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+            style={{ height: '38px', width: 'auto' }}
           />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <span style={{
-              fontFamily: 'var(--font-display)',
-              fontWeight: 800,
-              fontSize: '1.45rem',
-              letterSpacing: '-0.02em',
-              color: '#ffffff',
-            }}>
+            <span
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontWeight: 800,
+                fontSize: '1.35rem',
+                letterSpacing: '-0.02em',
+                color: 'var(--text-primary)',
+                lineHeight: 1.1,
+              }}
+            >
               Microsystems
             </span>
-            <span style={{
-              fontFamily: 'var(--font-sans)',
-              fontSize: '0.72rem',
-              color: 'var(--text-muted)',
-              letterSpacing: '0.4px',
-              marginTop: '-3px'
-            }}>
-              Desarrollo de Software &amp; Producciones
+            <span
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize: '0.7rem',
+                color: 'var(--text-muted)',
+                letterSpacing: '0.2px',
+              }}
+            >
+              {t('Desarrollo de Software & Producciones', 'Software Development & Systems')}
             </span>
           </div>
         </a>
 
         {/* Desktop Menu */}
-        <div className="desktop-menu" style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
+        <div className="desktop-menu" style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
           {navLinks.map((link) => (
             <a
-              key={link.name}
+              key={link.href}
               href={link.href}
+              onClick={() => onNavigateSection && onNavigateSection(link.href)}
               style={{
                 color: 'var(--text-secondary)',
-                fontSize: '0.92rem',
+                fontSize: '0.88rem',
                 fontWeight: 500,
-                transition: 'color 0.2s, transform 0.2s',
+                transition: 'color 0.15s ease',
+                whiteSpace: 'nowrap',
               }}
-              onMouseOver={(e) => {
-                e.currentTarget.style.color = '#ffffff';
-                e.currentTarget.style.transform = 'translateY(-1px)';
-              }}
-              onMouseOut={(e) => {
-                e.currentTarget.style.color = 'var(--text-secondary)';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
+              onMouseOver={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
+              onMouseOut={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
             >
               {link.name}
             </a>
           ))}
 
+          {/* Controles: Selector de idioma ES/EN + Modo Claro/Oscuro */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: '4px' }}>
+            <div
+              role="group"
+              aria-label={t('Selector de idioma', 'Language selector')}
+              style={{
+                display: 'inline-flex',
+                border: '1px solid var(--surface-border-strong)',
+                borderRadius: '6px',
+                overflow: 'hidden',
+                background: 'var(--surface-subtle)',
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setLang('es')}
+                style={{
+                  padding: '5px 8px',
+                  fontSize: '0.74rem',
+                  fontWeight: 700,
+                  border: 'none',
+                  cursor: 'pointer',
+                  background: lang === 'es' ? 'var(--brand-red)' : 'transparent',
+                  color: lang === 'es' ? '#ffffff' : 'var(--text-secondary)',
+                  transition: 'background 0.15s ease, color 0.15s ease',
+                }}
+              >
+                ES
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                style={{
+                  padding: '5px 8px',
+                  fontSize: '0.74rem',
+                  fontWeight: 700,
+                  border: 'none',
+                  cursor: 'pointer',
+                  background: lang === 'en' ? 'var(--brand-red)' : 'transparent',
+                  color: lang === 'en' ? '#ffffff' : 'var(--text-secondary)',
+                  transition: 'background 0.15s ease, color 0.15s ease',
+                }}
+              >
+                EN
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={isDark ? t('Cambiar a modo claro', 'Switch to light mode') : t('Cambiar a modo oscuro', 'Switch to dark mode')}
+              aria-label={isDark ? t('Cambiar a modo claro', 'Switch to light mode') : t('Cambiar a modo oscuro', 'Switch to dark mode')}
+              style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '6px',
+                border: '1px solid var(--surface-border-strong)',
+                background: 'var(--surface-subtle)',
+                color: 'var(--text-primary)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+              }}
+            >
+              {isDark ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+          </div>
+
           {/* Direct CTA */}
           <a
             href="#contact"
+            onClick={() => onNavigateSection && onNavigateSection('#contact')}
             className="btn-primary"
             style={{
-              padding: '10px 20px',
-              fontSize: '0.88rem',
+              padding: '8px 16px',
+              fontSize: '0.84rem',
+              whiteSpace: 'nowrap',
             }}
           >
-            <span>Cotizar Proyecto</span>
-            <ArrowUpRight size={16} />
+            <span>{t('Cotizar', 'Get a Quote')}</span>
+            <ArrowUpRight size={15} />
           </a>
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile controls */}
         <div
           className="mobile-toggle"
           style={{
             display: 'none',
-            cursor: 'pointer',
-            padding: '8px',
-            background: 'rgba(255, 255, 255, 0.05)',
-            borderRadius: '6px',
+            alignItems: 'center',
+            gap: '8px',
           }}
-          onClick={() => setIsOpen(!isOpen)}
         >
-          {isOpen ? <X size={24} color="#ffffff" /> : <Menu size={24} color="#ffffff" />}
+          <button
+            type="button"
+            onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
+            style={{
+              padding: '6px 9px',
+              borderRadius: '6px',
+              border: '1px solid var(--surface-border-strong)',
+              background: 'var(--surface-subtle)',
+              color: 'var(--text-primary)',
+              fontSize: '0.75rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            {lang.toUpperCase()}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            style={{
+              width: '34px',
+              height: '34px',
+              borderRadius: '6px',
+              border: '1px solid var(--surface-border-strong)',
+              background: 'var(--surface-subtle)',
+              color: 'var(--text-primary)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+            }}
+          >
+            {isDark ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Menu"
+            style={{
+              cursor: 'pointer',
+              padding: '6px',
+              background: 'var(--surface-subtle)',
+              border: '1px solid var(--surface-border-strong)',
+              borderRadius: '6px',
+              color: 'var(--text-primary)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            style={{
-              overflow: 'hidden',
-              background: '#0a0d14',
-              borderBottom: '1px solid rgba(230, 0, 40, 0.3)',
-            }}
-          >
-            <div className="container" style={{ padding: '24px 16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  style={{
-                    color: '#ffffff',
-                    fontSize: '1.05rem',
-                    padding: '10px 0',
-                    borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
-                  }}
-                >
-                  {link.name}
-                </a>
-              ))}
-
+      {isOpen && (
+        <div
+          style={{
+            background: 'var(--bg-color)',
+            borderBottom: '1px solid var(--surface-border)',
+          }}
+        >
+          <div className="container" style={{ padding: '20px 16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {navLinks.map((link) => (
               <a
-                href="#contact"
-                className="btn-primary"
-                onClick={() => setIsOpen(false)}
-                style={{ width: '100%', justifyContent: 'center', marginTop: '10px' }}
+                key={link.href}
+                href={link.href}
+                onClick={() => {
+                  setIsOpen(false);
+                  if (onNavigateSection) onNavigateSection(link.href);
+                }}
+                style={{
+                  color: 'var(--text-primary)',
+                  fontSize: '1rem',
+                  fontWeight: 500,
+                  padding: '8px 0',
+                  borderBottom: '1px solid var(--surface-border)',
+                }}
               >
-                <span>Cotizar Proyecto por WhatsApp</span>
-                <ArrowUpRight size={18} />
+                {link.name}
               </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            ))}
+
+            <a
+              href="#contact"
+              className="btn-primary"
+              onClick={() => {
+                setIsOpen(false);
+                if (onNavigateSection) onNavigateSection('#contact');
+              }}
+              style={{ width: '100%', justifyContent: 'center', marginTop: '8px' }}
+            >
+              <span>{t('Cotizar por WhatsApp', 'Request Quote via WhatsApp')}</span>
+              <ArrowUpRight size={17} />
+            </a>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }

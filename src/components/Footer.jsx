@@ -1,18 +1,29 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import logo from '../assets/logomicrosystems.png';
+import { usePreferences } from '../context/PreferencesContext';
 
 export default function Footer() {
+  const { t } = usePreferences();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const links = [
+    { label: t('Inicio', 'Home'), href: '#hero' },
+    { label: t('Soluciones', 'Solutions'), href: '#services' },
+    { label: t('Portafolio', 'Portfolio'), href: '#portfolio' },
+    { label: t('Nosotros', 'About'), href: '#nosotros' },
+    { label: t('Contacto', 'Contact'), href: '#contact' },
+  ];
+
   return (
     <footer
       style={{
-        background: '#06080c',
-        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-        padding: '50px 0 30px',
+        background: 'var(--footer-bg)',
+        borderTop: '1px solid var(--surface-border)',
+        padding: '46px 0 28px',
       }}
     >
       <div className="container">
@@ -23,86 +34,83 @@ export default function Footer() {
             alignItems: 'center',
             flexWrap: 'wrap',
             gap: '24px',
-            marginBottom: '30px',
+            marginBottom: '26px',
           }}
         >
           {/* Brand */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <img
-              src={logo}
-              alt="Microsystems Logo"
-              style={{ height: '36px', width: 'auto' }}
-            />
+            <img src={logo} alt="Microsystems Logo" style={{ height: '34px', width: 'auto' }} />
             <div>
-              <div style={{
-                fontFamily: 'var(--font-display)',
-                fontWeight: 800,
-                fontSize: '1.3rem',
-                color: '#ffffff',
-              }}>
+              <div
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontWeight: 800,
+                  fontSize: '1.25rem',
+                  color: 'var(--text-primary)',
+                }}
+              >
                 Microsystems
               </div>
-              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
                 Santa Cruz de la Sierra, Bolivia
               </div>
             </div>
           </div>
 
           {/* Quick links */}
-          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', fontSize: '0.9rem' }}>
-            <a href="#hero" style={{ color: 'var(--text-secondary)' }} onMouseOver={e => e.target.style.color = '#ffffff'} onMouseOut={e => e.target.style.color = 'var(--text-secondary)'}>
-              Inicio
-            </a>
-            <a href="#services" style={{ color: 'var(--text-secondary)' }} onMouseOver={e => e.target.style.color = '#ffffff'} onMouseOut={e => e.target.style.color = 'var(--text-secondary)'}>
-              Servicios
-            </a>
-            <a href="#portfolio" style={{ color: 'var(--text-secondary)' }} onMouseOver={e => e.target.style.color = '#ffffff'} onMouseOut={e => e.target.style.color = 'var(--text-secondary)'}>
-              Proyectos Reales
-            </a>
-            <a href="#contact" style={{ color: 'var(--text-secondary)' }} onMouseOver={e => e.target.style.color = '#ffffff'} onMouseOut={e => e.target.style.color = 'var(--text-secondary)'}>
-              Contacto
-            </a>
+          <div style={{ display: 'flex', gap: '18px', flexWrap: 'wrap', fontSize: '0.88rem' }}>
+            {links.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                style={{ color: 'var(--text-secondary)', transition: 'color 0.15s ease' }}
+                onMouseOver={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
+                onMouseOut={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
 
           {/* Back to top */}
           <button
+            type="button"
             onClick={scrollToTop}
-            title="Subir al inicio"
+            title={t('Subir al inicio', 'Back to top')}
             style={{
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              color: '#ffffff',
+              background: 'var(--surface-color)',
+              border: '1px solid var(--surface-border-strong)',
+              color: 'var(--text-primary)',
               padding: '8px 12px',
               borderRadius: '6px',
               cursor: 'pointer',
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
               fontSize: '0.8rem',
+              fontWeight: 600,
             }}
           >
-            <span>Subir</span>
+            <span>{t('Subir', 'Top')}</span>
             <ArrowUp size={14} />
           </button>
         </div>
 
-        <div style={{
-          paddingTop: '20px',
-          borderTop: '1px solid rgba(255, 255, 255, 0.05)',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '12px',
-          fontSize: '0.8rem',
-          color: 'var(--text-muted)',
-        }}>
-          <div>
-            © {new Date().getFullYear()} Microsystems. Todos los derechos reservados.
-          </div>
-          <div>
-            Ingeniería de software y desarrollo web para producciones reales.
-          </div>
+        <div
+          style={{
+            paddingTop: '18px',
+            borderTop: '1px solid var(--surface-border)',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '12px',
+            fontSize: '0.8rem',
+            color: 'var(--text-muted)',
+          }}
+        >
+          <div>© {new Date().getFullYear()} Microsystems. {t('Todos los derechos reservados.', 'All rights reserved.')}</div>
+          <div>{t('Desarrollo de Software · Automatización · Infraestructura', 'Software Engineering · Automation · Infrastructure')}</div>
         </div>
       </div>
     </footer>

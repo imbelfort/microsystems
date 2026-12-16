@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { usePreferences } from '../context/PreferencesContext';
 import {
   ArrowRight,
   Eye,
@@ -39,6 +40,7 @@ const sceneConfigs = [
 ];
 
 export default function Hero() {
+  const { t } = usePreferences();
   const [activeScene, setActiveScene] = useState(0);
   const [cycleCount, setCycleCount] = useState(0);
   const [assembledBlocks, setAssembledBlocks] = useState([]);
@@ -173,34 +175,37 @@ export default function Hero() {
           {/* COLUMNA IZQUIERDA: LENGUAJE CLARO PARA DUEÑOS DE NEGOCIO */}
           <div className="hero-text-col">
             <h1 className="hero-main-title">
-              Tu negocio merece una web o sistema que <span className="text-gradient-red">trabaje por ti</span>
+              {t('Tu negocio merece una web o sistema que ', 'Your business deserves a website or system that ')}
+              <span className="text-gradient-red">{t('trabaje por ti', 'works for you')}</span>
             </h1>
 
             <p className="hero-description">
-              Creamos sistemas de gestión, portales de noticias y páginas web a tu medida.
-              Fáciles de usar, rápidos y pensados para ordenar y hacer crecer tu empresa.
+              {t(
+                'Creamos sistemas de gestión, portales de noticias y páginas web a tu medida. Fáciles de usar, rápidos y pensados para ordenar y hacer crecer tu empresa.',
+                'We build management systems, news portals, and custom websites. Easy to use, fast, and designed to organize and grow your business.'
+              )}
             </p>
 
             <div className="hero-buttons-group">
               <a href="#contact" className="btn-primary" style={{ padding: '14px 30px', fontSize: '1rem' }}>
-                <span>Cotiza tu proyecto</span>
+                <span>{t('Cotiza tu proyecto', 'Request a Quote')}</span>
                 <ArrowRight size={18} />
               </a>
 
               <a href="#portfolio" className="btn-secondary" style={{ padding: '14px 26px', fontSize: '1rem' }}>
                 <Eye size={18} color="var(--brand-red)" />
-                <span>Ver ejemplos</span>
+                <span>{t('Ver ejemplos', 'View Projects')}</span>
               </a>
             </div>
 
             <div className="hero-trust-row">
               <div className="trust-point">
                 <CheckCircle2 size={18} color="var(--brand-red)" />
-                <span>Fácil de usar para tu equipo</span>
+                <span>{t('Fácil de usar para tu equipo', 'Easy to use for your team')}</span>
               </div>
               <div className="trust-point">
                 <CheckCircle2 size={18} color="var(--brand-red)" />
-                <span>Soporte directo por WhatsApp</span>
+                <span>{t('Soporte directo por WhatsApp', 'Direct support via WhatsApp')}</span>
               </div>
             </div>
           </div>
@@ -797,7 +802,7 @@ export default function Hero() {
           padding: 100px 0 60px;
           display: flex;
           align-items: center;
-          background: #080a0f;
+          background: var(--bg-color);
           overflow: hidden;
         }
 
@@ -818,7 +823,7 @@ export default function Hero() {
           font-weight: 800;
           line-height: 1.15;
           letter-spacing: -0.02em;
-          color: #ffffff;
+          color: var(--text-primary);
           margin-bottom: 20px;
         }
 
@@ -841,7 +846,7 @@ export default function Hero() {
           align-items: center;
           gap: 24px;
           padding-top: 20px;
-          border-top: 1px solid rgba(255, 255, 255, 0.08);
+          border-top: 1px solid var(--surface-border);
           font-size: 0.88rem;
           color: var(--text-secondary);
           flex-wrap: wrap;
@@ -857,12 +862,11 @@ export default function Hero() {
           width: 100%;
         }
 
-        /* MARCO OSCURO DEL NAVEGADOR EXTERNO */
+        /* MARCO LIMPIO Y PLANO DEL NAVEGADOR */
         .mockup-laptop-browser {
           background: #0f172a;
-          border-radius: 16px;
-          box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.12);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 14px;
+          border: 1px solid var(--surface-border-strong);
           overflow: hidden;
           width: 100%;
         }
@@ -947,9 +951,9 @@ export default function Hero() {
         }
 
         .scene-tab-btn.active {
-          background: #ffffff;
-          border-color: #ffffff;
-          color: #0f172a;
+          background: var(--text-primary);
+          border-color: var(--text-primary);
+          color: var(--bg-color);
         }
 
         .scene-dot-indicator {
