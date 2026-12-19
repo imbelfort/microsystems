@@ -68,8 +68,8 @@ export default function Portfolio({ onSelectProject }) {
                   type="button"
                   onClick={() => setFilter(tab.id)}
                   style={{
-                    padding: '8px 14px',
-                    borderRadius: '8px',
+                    padding: '8px 16px',
+                    borderRadius: '999px',
                     fontSize: '0.84rem',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -107,7 +107,7 @@ export default function Portfolio({ onSelectProject }) {
                 style={{
                   background: 'var(--surface-color)',
                   border: isHovered ? '1px solid var(--brand-red)' : '1px solid var(--surface-border)',
-                  borderRadius: '14px',
+                  borderRadius: '16px',
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',

@@ -11,7 +11,7 @@ export default function Contact() {
     t('Plan C: Gestión Integral', 'Plan C: Integral Management'),
     t('App Móvil (Android / iOS)', 'Mobile App (Android / iOS)'),
     t('Sistema Web o Plataforma a Medida', 'Custom Web System or Platform'),
-    t('Servidores, VPS & Soporte', 'Servers, VPS & Support'),
+    t('Soporte Técnico', 'Technical Support'),
   ];
 
   const [selectedIdx, setSelectedIdx] = useState(0);
