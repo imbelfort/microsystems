@@ -6,6 +6,7 @@ import { usePreferences } from '../context/PreferencesContext';
 export default function Navbar({ onNavigateSection }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('#hero');
   const { isDark, toggleTheme, lang, setLang, t } = usePreferences();
 
   useEffect(() => {
@@ -16,10 +17,31 @@ export default function Navbar({ onNavigateSection }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const sectionIds = ['hero', 'services', 'custom-dev', 'portfolio', 'nosotros', 'contact'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -45% 0px' }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   const navLinks = [
     { name: t('Inicio', 'Home'), href: '#hero' },
-    { name: t('Soluciones', 'Solutions'), href: '#services' },
-    { name: t('Portafolio', 'Portfolio'), href: '#portfolio' },
+    { name: t('Servicios', 'Services'), href: '#services' },
+    { name: t('Proyectos', 'Projects'), href: '#portfolio' },
     { name: t('Nosotros', 'About'), href: '#nosotros' },
     { name: t('Contacto', 'Contact'), href: '#contact' },
   ];
@@ -62,7 +84,7 @@ export default function Navbar({ onNavigateSection }) {
                 lineHeight: 1.1,
               }}
             >
-              Microsystems
+              Micro Systems
             </span>
             <span
               style={{
@@ -79,24 +101,27 @@ export default function Navbar({ onNavigateSection }) {
 
         {/* Desktop Menu */}
         <div className="desktop-menu" style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => onNavigateSection && onNavigateSection(link.href)}
-              style={{
-                color: 'var(--text-secondary)',
-                fontSize: '0.88rem',
-                fontWeight: 500,
-                transition: 'color 0.15s ease',
-                whiteSpace: 'nowrap',
-              }}
-              onMouseOver={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
-              onMouseOut={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => onNavigateSection && onNavigateSection(link.href)}
+                style={{
+                  color: isActive ? 'var(--brand-red)' : 'var(--text-secondary)',
+                  fontSize: '0.88rem',
+                  fontWeight: isActive ? 600 : 500,
+                  transition: 'color 0.15s ease',
+                  whiteSpace: 'nowrap',
+                }}
+                onMouseOver={(e) => (e.currentTarget.style.color = isActive ? 'var(--brand-red)' : 'var(--text-primary)')}
+                onMouseOut={(e) => (e.currentTarget.style.color = isActive ? 'var(--brand-red)' : 'var(--text-secondary)')}
+              >
+                {link.name}
+              </a>
+            );
+          })}
 
           {/* Controles: Selector de idioma ES/EN + Modo Claro/Oscuro */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: '4px' }}>
@@ -105,8 +130,9 @@ export default function Navbar({ onNavigateSection }) {
               aria-label={t('Selector de idioma', 'Language selector')}
               style={{
                 display: 'inline-flex',
+                height: '36px',
                 border: '1px solid var(--surface-border-strong)',
-                borderRadius: '6px',
+                borderRadius: '999px',
                 overflow: 'hidden',
                 background: 'var(--surface-subtle)',
               }}
@@ -151,9 +177,9 @@ export default function Navbar({ onNavigateSection }) {
               title={isDark ? t('Cambiar a modo claro', 'Switch to light mode') : t('Cambiar a modo oscuro', 'Switch to dark mode')}
               aria-label={isDark ? t('Cambiar a modo claro', 'Switch to light mode') : t('Cambiar a modo oscuro', 'Switch to dark mode')}
               style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '6px',
+                width: '36px',
+                height: '36px',
+                borderRadius: '999px',
                 border: '1px solid var(--surface-border-strong)',
                 background: 'var(--surface-subtle)',
                 color: 'var(--text-primary)',
@@ -167,20 +193,6 @@ export default function Navbar({ onNavigateSection }) {
             </button>
           </div>
 
-          {/* Direct CTA */}
-          <a
-            href="#contact"
-            onClick={() => onNavigateSection && onNavigateSection('#contact')}
-            className="btn-primary"
-            style={{
-              padding: '8px 16px',
-              fontSize: '0.84rem',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            <span>{t('Cotizar', 'Get a Quote')}</span>
-            <ArrowUpRight size={15} />
-          </a>
         </div>
 
         {/* Mobile controls */}

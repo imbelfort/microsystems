@@ -168,51 +168,25 @@ export default function Hero() {
   const currentConfig = sceneConfigs[activeScene];
 
   return (
-    <section id="hero" className="hero-fixed-section">
-      <div className="container">
-        <div className="hero-grid-wrapper">
-
-          {/* COLUMNA IZQUIERDA: LENGUAJE CLARO PARA DUEÑOS DE NEGOCIO */}
-          <div className="hero-text-col">
-            <h1 className="hero-main-title">
-              {t('Tu negocio merece una web o sistema que ', 'Your business deserves a website or system that ')}
-              <span className="text-gradient-red">{t('trabaje por ti', 'works for you')}</span>
-            </h1>
-
-            <p className="hero-description">
-              {t(
-                'Creamos sistemas de gestión, portales de noticias y páginas web a tu medida. Fáciles de usar, rápidos y pensados para ordenar y hacer crecer tu empresa.',
-                'We build management systems, news portals, and custom websites. Easy to use, fast, and designed to organize and grow your business.'
-              )}
-            </p>
-
-            <div className="hero-buttons-group">
-              <a href="#contact" className="btn-primary" style={{ padding: '14px 30px', fontSize: '1rem' }}>
-                <span>{t('Cotiza tu proyecto', 'Request a Quote')}</span>
-                <ArrowRight size={18} />
-              </a>
-
-              <a href="#portfolio" className="btn-secondary" style={{ padding: '14px 26px', fontSize: '1rem' }}>
-                <Eye size={18} color="var(--brand-red)" />
-                <span>{t('Ver ejemplos', 'View Projects')}</span>
-              </a>
-            </div>
-
-            <div className="hero-trust-row">
-              <div className="trust-point">
-                <CheckCircle2 size={18} color="var(--brand-red)" />
-                <span>{t('Fácil de usar para tu equipo', 'Easy to use for your team')}</span>
-              </div>
-              <div className="trust-point">
-                <CheckCircle2 size={18} color="var(--brand-red)" />
-                <span>{t('Soporte directo por WhatsApp', 'Direct support via WhatsApp')}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* COLUMNA DERECHA: MARCO OSCURO CON INTERIOR TEMA CLARO BRILLANTE */}
-          <div className="hero-screen-col">
-            <div className="mockup-laptop-browser">
+    <section id="hero" className="hero-fixed-section" style={{ position: 'relative', overflow: 'hidden', minHeight: '88vh', display: 'flex', alignItems: 'center' }}>
+      {/* Subtle 3-scene software animation backdrop */}
+      <div
+        aria-hidden="true"
+        className="hero-screen-col"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          opacity: 0.14,
+          filter: 'blur(1px)',
+          pointerEvents: 'none',
+          zIndex: 0,
+          transform: 'scale(1.06)',
+        }}
+      >
+        <div className="mockup-laptop-browser" style={{ width: 'min(1040px, 94vw)' }}>
 
               {/* Barra superior oscura del marco (hace que el interior claro salte a la vista) */}
               <div className="mockup-frame-bar">
@@ -792,6 +766,76 @@ export default function Hero() {
 
           </div>
 
+      {/* Centered Mobbin-inspired foreground */}
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+        <div
+          style={{
+            maxWidth: '860px',
+            margin: '0 auto',
+            textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '24px',
+            padding: '48px 0',
+          }}
+        >
+          <h1
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 'clamp(2.8rem, 6.5vw, 5rem)',
+              fontWeight: 900,
+              lineHeight: 1.04,
+              letterSpacing: '-0.04em',
+              color: 'var(--text-primary)',
+            }}
+          >
+            {t('Transformamos tus ideas', 'We transform your ideas')}
+            <br />
+            {t('en soluciones ', 'into ')}
+            <span className="text-gradient-red">{t('digitales.', 'digital solutions.')}</span>
+          </h1>
+
+          <p
+            style={{
+              maxWidth: '620px',
+              color: 'var(--text-secondary)',
+              fontSize: 'clamp(1rem, 1.4vw, 1.15rem)',
+              lineHeight: 1.6,
+            }}
+          >
+            {t(
+              'Diseñamos y desarrollamos páginas web, sistemas empresariales y aplicaciones a medida. También brindamos soporte técnico y soluciones informáticas para empresas y negocios.',
+              'We design and develop custom websites, enterprise systems, and tailored applications. We also provide technical support and IT solutions for businesses.'
+            )}
+          </p>
+
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              gap: '12px',
+              marginTop: '6px',
+            }}
+          >
+            <a
+              href="#contact"
+              className="btn-primary"
+              style={{ borderRadius: '999px', padding: '14px 28px', fontSize: '0.96rem' }}
+            >
+              <span>{t('Desarrollar mi proyecto', 'Start my project')}</span>
+            </a>
+
+            <a
+              href="#portfolio"
+              className="btn-secondary"
+              style={{ borderRadius: '999px', padding: '14px 26px', fontSize: '0.96rem' }}
+            >
+              <span>{t('Ver nuestros trabajos', 'View our work')}</span>
+              <ArrowRight size={17} />
+            </a>
+          </div>
         </div>
       </div>
 

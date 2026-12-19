@@ -34,7 +34,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section" style={{ background: 'var(--bg-color)' }}>
       <div className="container">
-        <div style={{ maxWidth: '780px', marginBottom: '44px' }}>
+        <div style={{ maxWidth: '720px', margin: '0 auto 48px', textAlign: 'center' }}>
           <h2
             style={{
               fontFamily: 'var(--font-display)',
@@ -46,8 +46,8 @@ export default function Contact() {
               marginBottom: '14px',
             }}
           >
-            {t('Hablemos de tu Próximo ', "Let's Talk About Your Next ")}
-            <span className="text-gradient-red">{t('Proyecto de Software', 'Software Project')}</span>
+            {t('¿Tienes un proyecto en mente? ', 'Have a project in mind? ')}
+            <span className="text-gradient-red">{t('Hagámoslo realidad.', "Let's make it happen.")}</span>
           </h2>
 
           <p style={{ color: 'var(--text-secondary)', fontSize: '1.04rem', lineHeight: 1.6 }}>
@@ -71,8 +71,8 @@ export default function Contact() {
             style={{
               background: 'var(--surface-color)',
               border: '1px solid var(--surface-border)',
-              borderRadius: '14px',
-              padding: '30px 26px',
+              borderRadius: '16px',
+              padding: '32px 28px',
             }}
           >
             <h3
@@ -109,8 +109,8 @@ export default function Contact() {
                       type="button"
                       onClick={() => setSelectedIdx(idx)}
                       style={{
-                        padding: '8px 14px',
-                        borderRadius: '8px',
+                        padding: '8px 16px',
+                        borderRadius: '999px',
                         fontSize: '0.84rem',
                         fontWeight: 600,
                         background: isSelected ? 'var(--brand-red)' : 'var(--surface-subtle)',

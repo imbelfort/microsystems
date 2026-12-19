@@ -23,7 +23,8 @@ export default function Footer() {
       style={{
         background: 'var(--footer-bg)',
         borderTop: '1px solid var(--surface-border)',
-        padding: '46px 0 28px',
+        padding: '46px 0 0',
+        overflow: 'hidden',
       }}
     >
       <div className="container">
@@ -49,7 +50,7 @@ export default function Footer() {
                   color: 'var(--text-primary)',
                 }}
               >
-                Microsystems
+                Micro Systems
               </div>
               <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
                 Santa Cruz de la Sierra, Bolivia
@@ -109,9 +110,39 @@ export default function Footer() {
             color: 'var(--text-muted)',
           }}
         >
-          <div>© {new Date().getFullYear()} Microsystems. {t('Todos los derechos reservados.', 'All rights reserved.')}</div>
+          <div>© {new Date().getFullYear()} Micro Systems. {t('Todos los derechos reservados.', 'All rights reserved.')}</div>
           <div>{t('Desarrollo de Software · Automatización · Infraestructura', 'Software Engineering · Automation · Infrastructure')}</div>
         </div>
+      </div>
+
+      {/* Oversized subtle watermark wordmark */}
+      <div
+        aria-hidden="true"
+        style={{
+          width: '100%',
+          overflow: 'hidden',
+          userSelect: 'none',
+          pointerEvents: 'none',
+          marginTop: '24px',
+          display: 'flex',
+          justifyContent: 'center',
+          lineHeight: 0.78,
+        }}
+      >
+        <span
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 900,
+            fontSize: 'clamp(4.5rem, 15.5vw, 15rem)',
+            letterSpacing: '-0.04em',
+            color: 'var(--text-primary)',
+            opacity: 0.055,
+            whiteSpace: 'nowrap',
+            transform: 'translateY(14%)',
+          }}
+        >
+          Micro Systems
+        </span>
       </div>
     </footer>
   );

@@ -2,12 +2,17 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const PreferencesContext = createContext(null);
 
+function getThemeByLocalTime() {
+  const hour = new Date().getHours();
+  return hour >= 6 && hour < 19 ? 'light' : 'dark';
+}
+
 export function PreferencesProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('microsystems_theme') || 'dark';
+      return localStorage.getItem('microsystems_theme') || getThemeByLocalTime();
     } catch {
-      return 'dark';
+      return getThemeByLocalTime();
     }
   });
 
@@ -21,11 +26,6 @@ export function PreferencesProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem('microsystems_theme', theme);
-    } catch {
-      // ignore storage errors
-    }
   }, [theme]);
 
   useEffect(() => {
@@ -37,7 +37,17 @@ export function PreferencesProvider({ children }) {
     }
   }, [lang]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const toggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('microsystems_theme', next);
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
   const toggleLang = () => setLang((prev) => (prev === 'es' ? 'en' : 'es'));
   const t = (es, en) => (lang === 'en' ? en : es);
 

@@ -6,28 +6,29 @@ export const softwareProducts = [
     section: 'software',
     breadcrumb: 'MICROSYSTEMS / SOFTWARE / BROADCAST',
     name: 'IB-Cast Playout',
-    shortDesc: 'Sistema de automatización y reproducción para canales de televisión con motor en Rust, normalizador de audio, soporte Blackmagic DeckLink y NDI, playlists, analíticas y watchdog.',
-    subtitle: 'Automatización de emisión televisiva con núcleo en Rust, salida DeckLink/NDI y continuidad 24/7.',
+    shortDesc: 'Sistema de automatización y reproducción para canales de televisión con motor completo en Rust, salida Blackmagic DeckLink y NDI, CG integrado, procesamiento de audio, playlists, As-Run y reportes PDF.',
+    subtitle: 'Automatización de emisión televisiva con núcleo completo en Rust, salidas Blackmagic/NDI independientes y continuidad 24/7.',
     status: 'Uso interno · Megavisión',
     visibility: 'Uso interno',
     screenshot: `${BASE}screenshots/ib-cast-playout.png`,
     screenshotHint: 'public/screenshots/ib-cast-playout.png',
     metrics: [
-      { value: 'Rust', label: 'Motor y lógica core' },
-      { value: 'SDI / NDI', label: 'DeckLink & red IP' },
-      { value: 'Watchdog', label: 'Prevención de fallos' }
+      { value: 'Rust', label: 'Motor completo' },
+      { value: 'SDI / NDI', label: 'Blackmagic & NDI' },
+      { value: 'CG + Audio', label: 'Gráficos y DSP' }
     ],
     problem:
       'Los canales de televisión requieren una continuidad de transmisión exacta, volumen parejo entre contenidos y recuperación inmediata ante cualquier fallo. Las soluciones tradicionales suelen ser costosas, cerradas o difíciles de adaptar a la operación local.',
     solution:
-      'Desarrollo de un sistema propio de playout con toda la lógica crítica escrita en Rust e interfaz en Tauri/React, integrando normalización de audio, drivers Blackmagic DeckLink, salida NDI, armador de playlists, analíticas de emisión y watchdog preventivo.',
+      'Desarrollo de un sistema propio de playout con motor completo en Rust e interfaz en Tauri/React. Integra soporte nativo para drivers Blackmagic DeckLink y NDI con señales en vivo independientes, generador de caracteres (CG), cadena de audio con normalizador, compresor y ecualizador, armador de playlists, gestor de incidencias, registro As-Run y analíticas con exportación a PDF.',
     features: [
-      'Núcleo completo en Rust donde radica toda la lógica de reproducción y control de emisión.',
-      'Normalizador de audio automático para mantener niveles uniformes al aire.',
-      'Soporte nativo de drivers Blackmagic (línea DeckLink) y transmisión por NDI.',
-      'Armador de playlists y control ágil de parrillas de programación.',
-      'Reportes y analíticas de contenidos más reproducidos en el día, últimos 7 días y 30 días.',
-      'Registro de incidentes para el desarrollador y watchdog automático para prevenir errores en vivo.'
+      'Motor completo en Rust donde radica toda la lógica crítica de reproducción, sincronización y control de emisión.',
+      'Soporte nativo para drivers Blackmagic (DeckLink) y transmisión por NDI, con modo en vivo para Blackmagic y señal en vivo independiente para NDI.',
+      'Generador de caracteres (CG) integrado: reloj (clock), clima, ticker de noticias y secuencias de imágenes o PNG.',
+      'Procesamiento de audio profesional al aire con normalizador automático, compresor y ecualizador.',
+      'Armador de playlists ágil para la planificación y control de parrillas de programación.',
+      'Analíticas de emisión con reportes exportables en PDF y registro detallado As-Run.',
+      'Gestor de incidencias y watchdog automático para prevenir errores y asegurar continuidad en vivo.'
     ],
     technologies: ['Rust', 'Tauri', 'React', 'FFmpeg', 'Blackmagic DeckLink', 'NDI']
   },

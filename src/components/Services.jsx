@@ -1,308 +1,378 @@
-import React, { useRef, useState } from 'react';
-import { Smartphone, Globe, Database, Newspaper, Cpu, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+    Smartphone,
+    Globe,
+    Database,
+    Server,
+    Wrench,
+    Check,
+    ArrowUpRight,
+    ChevronLeft,
+    ChevronRight,
+} from 'lucide-react';
 import { usePreferences } from '../context/PreferencesContext';
 
 export default function Services() {
-  const { t } = usePreferences();
-  const trackRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+    const { t } = usePreferences();
+    const [activeIndex, setActiveIndex] = useState(0);
 
-  const servicesList = [
-    {
-      icon: <Smartphone size={24} color="var(--brand-red)" />,
-      title: t('Apps Móviles (Android y iPhone)', 'Mobile Apps (Android & iPhone)'),
-      desc: t(
-        'Creamos aplicaciones fáciles de usar para tus clientes o tu equipo, con diseño claro, datos protegidos y funcionamiento rápido desde cualquier celular.',
-        'We build easy-to-use mobile apps for your customers or team, with clear design, protected data, and fast performance on any phone.'
-      ),
-      bullets: [
-        t('Funciona en teléfonos Android y iPhone', 'Works on both Android and iPhone'),
-        t('Protección de datos y conexiones seguras', 'Data protection and secure connections'),
-        t('Estadísticas de uso para conocer mejor a tus clientes', 'Usage insights to understand your customers'),
-        t('Avisos automáticos si ocurre algún error para solucionarlo rápido', 'Automatic error alerts for fast fixes'),
-      ],
-    },
-    {
-      icon: <Globe size={24} color="var(--brand-red)" />,
-      title: t('Páginas Web Profesionales', 'Professional Websites'),
-      desc: t(
-        'Diseñamos sitios web rápidos, ordenados y pensados para que tus clientes te encuentren en Google, entiendan tus servicios y te escriban directo.',
-        'We design fast, clean websites built so customers find you on Google, understand your services, and contact you directly.'
-      ),
-      bullets: [
-        t('Se ve perfecto en celulares, tablets y computadoras', 'Looks great on phones, tablets, and computers'),
-        t('Carga rápida incluso con muchas visitas al mismo tiempo', 'Fast loading even with heavy visitor traffic'),
-        t('Probado antes de publicar para evitar fallos', 'Thoroughly tested before launch'),
-        t('Fácil de actualizar cuando tu negocio crece', 'Easy to update as your business grows'),
-      ],
-    },
-    {
-      icon: <Database size={24} color="var(--brand-red)" />,
-      title: t('Sistemas a Medida para tu Empresa', 'Custom Business Systems'),
-      desc: t(
-        'Reemplaza las planillas sueltas y cuadernos por un sistema propio que ordena tus ventas, inventario, cobros, contratos y reportes diarios.',
-        'Replace scattered spreadsheets and notebooks with a custom system that organizes sales, inventory, billing, contracts, and daily reports.'
-      ),
-      bullets: [
-        t('Control de ventas, pedidos, inventario y caja diaria', 'Sales, orders, inventory, and daily cash control'),
-        t('Permisos separados para cada persona de tu equipo', 'Separate permissions for each team member'),
-        t('Cobros por QR y recibos listos para imprimir', 'QR payments and ready-to-print receipts'),
-        t('Reportes claros para saber cómo va tu negocio al instante', 'Clear reports to see how your business is doing anytime'),
-      ],
-    },
-    {
-      icon: <Newspaper size={24} color="var(--brand-red)" />,
-      title: t('Portales de Noticias y Medios', 'News Portals & Digital Media'),
-      desc: t(
-        'Sitios web de alto tráfico para diarios, radios y medios digitales: desde implementaciones ágiles en WordPress hasta plataformas personalizadas a medida con gran alcance y optimización.',
-        'High-traffic websites for newspapers, radio, and digital media: from agile WordPress setups to fully custom platforms with strong reach and speed optimization.'
-      ),
-      bullets: [
-        t('Opciones ágiles en WordPress o desarrollo 100% personalizado', 'Agile WordPress setups or 100% custom development'),
-        t('Preparado para alto tráfico y noticias virales sin caídas', 'Built for heavy traffic and viral breaking news without downtime'),
-        t('Optimización de velocidad y buen posicionamiento en Google (SEO)', 'Speed optimization and strong Google search reach (SEO)'),
-        t('Publicación rápida y lectura cómoda desde cualquier celular', 'Fast publishing and smooth reading on any mobile device'),
-      ],
-    },
-    {
-      icon: <Cpu size={24} color="var(--brand-red)" />,
-      title: t('Administración de Servidores y Soporte', 'Server Management & Support'),
-      desc: t(
-        'Manejamos y administramos tus servidores en la nube o VPS por ti, para que tú te concentres en tu negocio mientras nosotros cuidamos la estabilidad, los respaldos y el soporte.',
-        'We manage and administer your cloud or VPS servers for you, so you can focus on your business while we handle stability, backups, and support.'
-      ),
-      bullets: [
-        t('Configuración y administración completa de servidores (sin que tú tengas que hacerlo)', 'Full server setup and administration so you never have to deal with it'),
-        t('Copias de seguridad automáticas para proteger tu información', 'Automatic backups to protect your business data'),
-        t('Correos con el nombre de tu empresa y redes ordenadas', 'Branded business email and organized office networks'),
-        t('Soporte directo por WhatsApp cuando lo necesites', 'Direct WhatsApp support whenever you need it'),
-      ],
-    },
-  ];
+    const servicesList = [
+        {
+            short: t('Web a medida', 'Custom Web'),
+            icon: <Globe size={22} color="var(--brand-red)" />,
+            title: t('Desarrollo web a medida', 'Custom Web Development'),
+            desc: t(
+                'Páginas corporativas, tiendas online, plataformas web y portales personalizados pensados para convertir visitas en clientes.',
+                'Corporate websites, online stores, web platforms, and custom portals built to turn visitors into customers.'
+            ),
+            bullets: [
+                t('Diseño exclusivo alineado a la identidad de tu marca', 'Custom design aligned with your brand identity'),
+                t('Optimización de velocidad y posicionamiento en Google (SEO)', 'Speed optimization and Google SEO'),
+                t('Integración con formularios, WhatsApp y pasarelas de pago', 'Forms, WhatsApp, and payment gateway integrations'),
+            ],
+        },
+        {
+            short: t('Sistemas', 'Systems'),
+            icon: <Database size={22} color="var(--brand-red)" />,
+            title: t('Desarrollo de sistemas empresariales', 'Enterprise Systems Development'),
+            desc: t(
+                'Software de gestión, inventarios, ventas, POS, automatización y plataformas administrativas adaptadas a tu operación.',
+                'Management software, inventory, sales, POS, automation, and admin platforms tailored to your operation.'
+            ),
+            bullets: [
+                t('Control de ventas, pedidos, inventario y caja diaria', 'Sales, orders, inventory, and daily cash control'),
+                t('Roles y permisos por usuario para tu equipo', 'User roles and permissions for your team'),
+                t('Cobros por QR, facturación y reportes en tiempo real', 'QR payments, billing, and real-time reports'),
+            ],
+        },
+        {
+            short: t('Apps', 'Apps'),
+            icon: <Smartphone size={22} color="var(--brand-red)" />,
+            title: t('Aplicaciones y soluciones digitales', 'Apps & Digital Solutions'),
+            desc: t(
+                'Desarrollo de herramientas personalizadas para necesidades específicas de cada negocio, en web, escritorio o móvil.',
+                'Custom-built tools for specific business needs across web, desktop, or mobile.'
+            ),
+            bullets: [
+                t('Aplicaciones móviles para Android y iPhone', 'Mobile apps for Android and iPhone'),
+                t('Software de escritorio de alto rendimiento', 'High-performance desktop software'),
+                t('Conexión con APIs, servicios externos y bases de datos', 'Integration with APIs, external services, and databases'),
+            ],
+        },
+        {
+            short: t('Soporte', 'Support'),
+            icon: <Wrench size={22} color="var(--brand-red)" />,
+            title: t('Soporte técnico empresarial', 'Enterprise Technical Support'),
+            desc: t(
+                'Diagnóstico, mantenimiento, reparación y optimización de equipos informáticos para mantener tu operación sin pausas.',
+                'Diagnostics, maintenance, repair, and optimization of IT equipment to keep your business running smoothly.'
+            ),
+            bullets: [
+                t('Mantenimiento preventivo y correctivo de equipos', 'Preventive and corrective hardware maintenance'),
+                t('Optimización de rendimiento y limpieza de sistemas', 'Performance optimization and system cleanup'),
+                t('Respaldo de información y atención ágil presencial o remota', 'Data backup and fast on-site or remote support'),
+            ],
+        },
+        {
+            short: t('Redes', 'Networks'),
+            icon: <Server size={22} color="var(--brand-red)" />,
+            title: t('Infraestructura y redes', 'Infrastructure & Networks'),
+            desc: t(
+                'Instalación, configuración, mantenimiento y soporte de infraestructura tecnológica, servidores y redes corporativas.',
+                'Installation, configuration, maintenance, and support for IT infrastructure, servers, and corporate networks.'
+            ),
+            bullets: [
+                t('Configuración de servidores VPS, nube y locales', 'VPS, cloud, and on-premise server setup'),
+                t('Diseño y ordenamiento de redes empresariales', 'Enterprise network design and organization'),
+                t('Copias de seguridad automáticas y monitoreo 24/7', 'Automated backups and 24/7 monitoring'),
+            ],
+        },
+    ];
 
-  const scrollToCard = (idx) => {
-    const clamped = Math.max(0, Math.min(servicesList.length - 1, idx));
-    setActiveIndex(clamped);
-    if (trackRef.current && trackRef.current.children[clamped]) {
-      trackRef.current.children[clamped].scrollIntoView({
-        behavior: 'smooth',
-        inline: 'start',
-        block: 'nearest',
-      });
-    }
-  };
+    const handlePrev = () => {
+        setActiveIndex((prev) => (prev - 1 + servicesList.length) % servicesList.length);
+    };
 
-  const handleScroll = () => {
-    if (!trackRef.current) return;
-    const scrollLeft = trackRef.current.scrollLeft;
-    const cardWidth = trackRef.current.firstChild?.offsetWidth || 350;
-    const idx = Math.round(scrollLeft / (cardWidth + 22));
-    setActiveIndex(Math.max(0, Math.min(servicesList.length - 1, idx)));
-  };
+    const handleNext = () => {
+        setActiveIndex((prev) => (prev + 1) % servicesList.length);
+    };
 
-  return (
-    <section id="services" className="section" style={{ background: 'var(--bg-secondary)' }}>
-      <div className="container">
-        {/* Encabezado + controles del carrusel */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            flexWrap: 'wrap',
-            gap: '20px',
-            marginBottom: '40px',
-          }}
+    return (
+        <section
+            id="services"
+            className="section"
+            style={{
+                background: 'var(--bg-secondary)',
+                borderTop: '1px solid var(--surface-border)',
+                borderBottom: '1px solid var(--surface-border)',
+                overflow: 'hidden',
+            }}
         >
-          <div style={{ maxWidth: '720px' }}>
-            <h2
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(2rem, 3.5vw, 3rem)',
-                fontWeight: 800,
-                lineHeight: 1.15,
-                color: 'var(--text-primary)',
-                marginBottom: '12px',
-              }}
-            >
-              {t('Qué Podemos Crear para ', 'What We Can Build for ')}
-              <span className="text-gradient-red">{t('tu Negocio', 'Your Business')}</span>
-            </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.04rem', lineHeight: 1.65 }}>
-              {t(
-                'Herramientas claras, rápidas y fáciles de usar para ordenar tus ventas, atender mejor a tus clientes y ahorrar tiempo todos los días.',
-                'Clear, fast, and easy-to-use tools to organize your sales, serve your customers better, and save time every day.'
-              )}
-            </p>
-          </div>
-
-          <div style={{ display: 'flex', gap: '10px' }}>
-            <button
-              type="button"
-              onClick={() => scrollToCard(activeIndex - 1)}
-              aria-label={t('Anterior', 'Previous')}
-              disabled={activeIndex === 0}
-              style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '50%',
-                border: '1px solid var(--surface-border-strong)',
-                background: 'var(--surface-color)',
-                color: 'var(--text-primary)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: activeIndex === 0 ? 'not-allowed' : 'pointer',
-                opacity: activeIndex === 0 ? 0.4 : 1,
-                transition: 'border-color 0.15s ease, opacity 0.15s ease',
-              }}
-            >
-              <ChevronLeft size={18} />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => scrollToCard(activeIndex + 1)}
-              aria-label={t('Siguiente', 'Next')}
-              disabled={activeIndex === servicesList.length - 1}
-              style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '50%',
-                border: '1px solid var(--surface-border-strong)',
-                background: 'var(--surface-color)',
-                color: 'var(--text-primary)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: activeIndex === servicesList.length - 1 ? 'not-allowed' : 'pointer',
-                opacity: activeIndex === servicesList.length - 1 ? 0.4 : 1,
-                transition: 'border-color 0.15s ease, opacity 0.15s ease',
-              }}
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-        </div>
-
-        {/* Pista horizontal del carrusel */}
-        <div
-          ref={trackRef}
-          onScroll={handleScroll}
-          className="services-carousel-track"
-          style={{
-            display: 'flex',
-            gap: '22px',
-            overflowX: 'auto',
-            scrollSnapType: 'x mandatory',
-            paddingTop: '6px',
-            paddingBottom: '14px',
-            scrollbarWidth: 'none',
-            msOverflowStyle: 'none',
-          }}
-        >
-          {servicesList.map((srv, idx) => (
-            <div
-              key={idx}
-              className="interactive-card"
-              style={{
-                flex: '0 0 min(360px, 84vw)',
-                scrollSnapAlign: 'start',
-                background: 'var(--surface-color)',
-                border: '1px solid var(--surface-border)',
-                borderRadius: '14px',
-                padding: '28px 26px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '18px',
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '10px',
-                    background: 'var(--brand-red-subtle)',
-                    border: '1px solid rgba(230, 0, 40, 0.25)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: '16px',
-                  }}
-                >
-                  {srv.icon}
-                </div>
-
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '1.22rem',
-                    fontWeight: 700,
-                    color: 'var(--text-primary)',
-                    marginBottom: '10px',
-                  }}
-                >
-                  {srv.title}
-                </h3>
-
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '18px' }}>
-                  {srv.desc}
-                </p>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
-                  {srv.bullets.map((b, bi) => (
-                    <div
-                      key={bi}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'flex-start',
-                        gap: '9px',
-                        fontSize: '0.86rem',
-                        color: 'var(--text-secondary)',
-                        lineHeight: 1.45,
-                      }}
+            <div className="container">
+                <div style={{ maxWidth: '720px', margin: '0 auto 44px', textAlign: 'center' }}>
+                    <h2
+                        style={{
+                            fontFamily: 'var(--font-display)',
+                            fontSize: 'clamp(1.85rem, 3.4vw, 2.75rem)',
+                            fontWeight: 800,
+                            lineHeight: 1.12,
+                            letterSpacing: '-0.025em',
+                            color: 'var(--text-primary)',
+                            marginBottom: '14px',
+                        }}
                     >
-                      <span style={{ color: 'var(--brand-red)', marginTop: '2px', flexShrink: 0 }}>
-                        <Check size={15} strokeWidth={2.5} />
-                      </span>
-                      <span>{b}</span>
-                    </div>
-                  ))}
+                        {t('Tu negocio tiene necesidades únicas. ', 'Your business has unique needs. ')}
+                        <span className="text-gradient-red">
+                            {t('Tu software también debería serlo.', 'Your software should too.')}
+                        </span>
+                    </h2>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '1.02rem', lineHeight: 1.6 }}>
+                        {t(
+                            'No trabajamos únicamente con soluciones prediseñadas. Desarrollamos páginas web, sistemas empresariales y aplicaciones a medida, respaldados por soporte técnico e infraestructura.',
+                            'We do not rely solely on pre-built templates. We engineer custom websites, enterprise systems, and tailored applications backed by IT support and infrastructure.'
+                        )}
+                    </p>
                 </div>
-              </div>
+
+                {/* Lateral stacked deck */}
+                <div
+                    style={{
+                        position: 'relative',
+                        height: '390px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginBottom: '28px',
+                    }}
+                >
+                    {servicesList.map((srv, idx) => {
+                        const total = servicesList.length;
+                        let offset = idx - activeIndex;
+                        if (offset > total / 2) offset -= total;
+                        if (offset < -total / 2) offset += total;
+
+                        const isActive = offset === 0;
+                        const absOffset = Math.abs(offset);
+                        const isVisible = absOffset <= 2;
+
+                        if (!isVisible) return null;
+
+                        return (
+                            <motion.div
+                                key={idx}
+                                onClick={() => !isActive && setActiveIndex(idx)}
+                                drag={isActive ? 'x' : false}
+                                dragConstraints={{ left: 0, right: 0 }}
+                                dragElastic={0.25}
+                                onDragEnd={(_, info) => {
+                                    if (info.offset.x < -50 || info.velocity.x < -300) {
+                                        handleNext();
+                                    } else if (info.offset.x > 50 || info.velocity.x > 300) {
+                                        handlePrev();
+                                    }
+                                }}
+                                whileDrag={{ scale: 0.98, cursor: 'grabbing' }}
+                                initial={false}
+                                animate={{
+                                    x: offset * 240,
+                                    scale: isActive ? 1 : 1 - absOffset * 0.1,
+                                    opacity: isActive ? 1 : Math.max(0.35, 0.78 - absOffset * 0.2),
+                                    zIndex: 10 - absOffset,
+                                }}
+                                transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+                                style={{
+                                    position: 'absolute',
+                                    width: 'min(440px, 88vw)',
+                                    background: 'var(--surface-color)',
+                                    border: isActive
+                                        ? '1px solid var(--brand-red)'
+                                        : '1px solid var(--surface-border-strong)',
+                                    borderRadius: '16px',
+                                    padding: '28px 26px',
+                                    cursor: isActive ? 'grab' : 'pointer',
+                                    touchAction: 'pan-y',
+                                    boxShadow: isActive
+                                        ? '0 20px 50px rgba(0, 0, 0, 0.28)'
+                                        : '0 8px 24px rgba(0, 0, 0, 0.14)',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    justifyContent: 'space-between',
+                                    gap: '16px',
+                                }}
+                            >
+                                <div>
+                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+                                        <div
+                                            style={{
+                                                width: '44px',
+                                                height: '44px',
+                                                borderRadius: '10px',
+                                                background: 'var(--brand-red-subtle)',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                            }}
+                                        >
+                                            {srv.icon}
+                                        </div>
+                                        <span
+                                            style={{
+                                                fontFamily: 'var(--font-mono)',
+                                                fontSize: '0.75rem',
+                                                fontWeight: 700,
+                                                color: 'var(--text-muted)',
+                                            }}
+                                        >
+                                            0{idx + 1} / 0{servicesList.length}
+                                        </span>
+                                    </div>
+
+                                    <h3
+                                        style={{
+                                            fontFamily: 'var(--font-display)',
+                                            fontSize: '1.22rem',
+                                            fontWeight: 700,
+                                            color: 'var(--text-primary)',
+                                            marginBottom: '10px',
+                                            lineHeight: 1.25,
+                                        }}
+                                    >
+                                        {srv.title}
+                                    </h3>
+
+                                    <p
+                                        style={{
+                                            color: 'var(--text-secondary)',
+                                            fontSize: '0.9rem',
+                                            lineHeight: 1.55,
+                                            marginBottom: '16px',
+                                        }}
+                                    >
+                                        {srv.desc}
+                                    </p>
+
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                                        {srv.bullets.map((b, bi) => (
+                                            <div
+                                                key={bi}
+                                                style={{
+                                                    display: 'flex',
+                                                    alignItems: 'flex-start',
+                                                    gap: '8px',
+                                                    fontSize: '0.84rem',
+                                                    color: 'var(--text-secondary)',
+                                                    lineHeight: 1.4,
+                                                }}
+                                            >
+                                                <span style={{ color: 'var(--brand-red)', marginTop: '2px', flexShrink: 0 }}>
+                                                    <Check size={14} strokeWidth={2.5} />
+                                                </span>
+                                                <span>{b}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <a
+                                    href="#contact"
+                                    onClick={(e) => e.stopPropagation()}
+                                    style={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-between',
+                                        fontSize: '0.88rem',
+                                        fontWeight: 600,
+                                        color: 'var(--brand-red)',
+                                        paddingTop: '12px',
+                                        borderTop: '1px solid var(--surface-border)',
+                                    }}
+                                >
+                                    <span>{t('Cotizar este servicio', 'Quote this service')}</span>
+                                    <ArrowUpRight size={16} />
+                                </a>
+                            </motion.div>
+                        );
+                    })}
+                </div>
+
+                {/* Bottom quick-access pill bar + prev/next */}
+                <div
+                    style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexWrap: 'wrap',
+                        gap: '8px',
+                    }}
+                >
+                    <button
+                        type="button"
+                        onClick={handlePrev}
+                        aria-label={t('Servicio anterior', 'Previous service')}
+                        style={{
+                            width: '36px',
+                            height: '36px',
+                            borderRadius: '999px',
+                            border: '1px solid var(--surface-border-strong)',
+                            background: 'var(--surface-color)',
+                            color: 'var(--text-primary)',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            cursor: 'pointer',
+                        }}
+                    >
+                        <ChevronLeft size={16} />
+                    </button>
+
+                    {servicesList.map((srv, idx) => {
+                        const isActive = idx === activeIndex;
+                        return (
+                            <button
+                                key={idx}
+                                type="button"
+                                onClick={() => setActiveIndex(idx)}
+                                style={{
+                                    padding: '8px 16px',
+                                    borderRadius: '999px',
+                                    border: isActive
+                                        ? '1px solid var(--brand-red)'
+                                        : '1px solid var(--surface-border-strong)',
+                                    background: isActive ? 'var(--brand-red)' : 'var(--surface-color)',
+                                    color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                                    fontSize: '0.84rem',
+                                    fontWeight: 600,
+                                    cursor: 'pointer',
+                                    transition: 'all 0.2s ease',
+                                }}
+                            >
+                                {srv.short}
+                            </button>
+                        );
+                    })}
+
+                    <button
+                        type="button"
+                        onClick={handleNext}
+                        aria-label={t('Siguiente servicio', 'Next service')}
+                        style={{
+                            width: '36px',
+                            height: '36px',
+                            borderRadius: '999px',
+                            border: '1px solid var(--surface-border-strong)',
+                            background: 'var(--surface-color)',
+                            color: 'var(--text-primary)',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            cursor: 'pointer',
+                        }}
+                    >
+                        <ChevronRight size={16} />
+                    </button>
+                </div>
             </div>
-          ))}
-        </div>
-
-        {/* Puntos indicadores */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '18px' }}>
-          {servicesList.map((srv, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => scrollToCard(idx)}
-              aria-label={srv.title}
-              style={{
-                width: activeIndex === idx ? '26px' : '8px',
-                height: '8px',
-                borderRadius: '999px',
-                border: 'none',
-                background: activeIndex === idx ? 'var(--brand-red)' : 'var(--surface-border-strong)',
-                cursor: 'pointer',
-                transition: 'width 0.2s ease, background 0.2s ease',
-              }}
-            />
-          ))}
-        </div>
-      </div>
-
-      <style>{`
-        .services-carousel-track::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
-    </section>
-  );
+        </section>
+    );
 }

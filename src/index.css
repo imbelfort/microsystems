@@ -80,13 +80,16 @@ body {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--bg-color);
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(230, 0, 40, 0.35);
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--brand-red);
 }
@@ -132,7 +135,7 @@ ul {
   justify-content: center;
   gap: 10px;
   padding: 13px 26px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--brand-red);
   color: #ffffff;
   font-family: var(--font-display);
@@ -140,11 +143,17 @@ ul {
   font-size: 0.94rem;
   cursor: pointer;
   border: 1px solid var(--brand-red);
-  transition: background var(--transition-fast), opacity var(--transition-fast);
+  transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .btn-primary:hover {
   background: var(--brand-red-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px var(--brand-red-glow);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
 }
 
 .btn-secondary {
@@ -153,7 +162,7 @@ ul {
   justify-content: center;
   gap: 10px;
   padding: 13px 24px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--surface-subtle);
   color: var(--text-primary);
   font-family: var(--font-display);
@@ -161,12 +170,22 @@ ul {
   font-size: 0.94rem;
   cursor: pointer;
   border: 1px solid var(--surface-border-strong);
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn-secondary:hover {
   border-color: var(--brand-red);
   background: var(--brand-red-subtle);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
 }
 
 /* Flat card utility */
@@ -196,10 +215,12 @@ ul {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .interactive-card,
   .interactive-card img {
     transition: none !important;
   }
+
   .interactive-card:hover,
   .interactive-card:hover img {
     transform: none !important;
@@ -212,13 +233,16 @@ ul {
     padding: 64px 0;
   }
 }
+
 @media (max-width: 768px) {
   .container {
     padding: 0 16px;
   }
+
   .desktop-menu {
     display: none !important;
   }
+
   .mobile-toggle {
     display: flex !important;
   }

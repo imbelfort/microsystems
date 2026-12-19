@@ -87,6 +87,7 @@ export default function Portfolio({ onSelectProject }) {
         </div>
 
         <div
+          className="portfolio-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
@@ -116,56 +117,46 @@ export default function Portfolio({ onSelectProject }) {
               >
                 <div>
                   <div
+                    onClick={() => onSelectProject(p.slug)}
                     style={{
-                      background: 'var(--surface-elevated)',
+                      cursor: 'pointer',
+                      position: 'relative',
+                      overflow: 'hidden',
                       borderBottom: '1px solid var(--surface-border)',
-                      padding: '10px 16px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '10px',
                     }}
                   >
                     <span
                       style={{
-                        fontSize: '0.76rem',
-                        color: 'var(--text-secondary)',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {p.domain || p.status}
-                    </span>
-
-                    <span
-                      style={{
+                        position: 'absolute',
+                        top: '12px',
+                        right: '12px',
+                        zIndex: 2,
+                        padding: '4px 10px',
+                        borderRadius: '999px',
+                        background: 'rgba(15, 23, 42, 0.78)',
+                        backdropFilter: 'blur(6px)',
+                        color: '#ffffff',
                         fontSize: '0.72rem',
-                        color: 'var(--text-primary)',
                         fontWeight: 600,
-                        flexShrink: 0,
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '5px',
                       }}
                     >
                       {isInternal ? (
-                        <Lock size={12} color="var(--brand-red)" />
+                        <Lock size={11} color="var(--brand-red)" />
                       ) : (
                         <span
                           style={{
-                            width: '7px',
-                            height: '7px',
+                            width: '6px',
+                            height: '6px',
                             borderRadius: '50%',
-                            background: 'var(--brand-red)',
+                            background: '#22c55e',
                           }}
                         />
                       )}
                       <span>{p.status}</span>
                     </span>
-                  </div>
-
-                  <div onClick={() => onSelectProject(p.slug)} style={{ cursor: 'pointer' }}>
                     <ScreenshotFrame
                       src={p.screenshot}
                       alt={p.name}
@@ -272,6 +263,27 @@ export default function Portfolio({ onSelectProject }) {
           })}
         </div>
       </div>
+
+      <style>{`
+        .portfolio-grid::-webkit-scrollbar {
+          display: none;
+        }
+        @media (max-width: 768px) {
+          .portfolio-grid {
+            display: flex !important;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 16px !important;
+            padding-bottom: 8px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+          }
+          .portfolio-grid > div {
+            flex: 0 0 86%;
+            scroll-snap-align: start;
+          }
+        }
+      `}</style>
     </section>
   );
 }
