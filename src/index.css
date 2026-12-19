@@ -1,16 +1,59 @@
-:root {
-  --bg-color: #000000;
-  --surface-color: #080808;
-  --primary-color: #ff1e27;
-  --border-color: #1a1a1a;
+@charset "UTF-8";
+
+:root,
+[data-theme="dark"] {
+  --bg-color: #080a0f;
+  --bg-secondary: #0c1018;
+  --surface-color: #111622;
+  --surface-elevated: #161d2c;
+  --surface-subtle: rgba(255, 255, 255, 0.03);
+  --surface-border: rgba(255, 255, 255, 0.09);
+  --surface-border-strong: rgba(255, 255, 255, 0.16);
+  --surface-border-hover: rgba(230, 0, 40, 0.45);
+  --nav-bg-scrolled: rgba(8, 10, 15, 0.94);
+  --footer-bg: #06080c;
+  --input-bg: rgba(0, 0, 0, 0.28);
+
+  --brand-red: #e60028;
+  --brand-red-hover: #c90022;
+  --brand-red-glow: rgba(230, 0, 40, 0.22);
+  --brand-red-subtle: rgba(230, 0, 40, 0.09);
 
   --text-primary: #ffffff;
-  --text-secondary: #888888;
+  --text-secondary: #9aa4b2;
+  --text-muted: #64748b;
 
-  --font-family: 'Outfit', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Poppins', sans-serif;
 
-  --transition-fast: 0.2s ease;
-  --transition-slow: 0.5s ease;
+  --transition-fast: 0.15s ease;
+  --transition-smooth: 0.25s ease;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-color: #ffffff;
+  --bg-secondary: #f8fafc;
+  --surface-color: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --surface-subtle: #f8fafc;
+  --surface-border: #e2e8f0;
+  --surface-border-strong: #cbd5e1;
+  --surface-border-hover: rgba(230, 0, 40, 0.45);
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.95);
+  --footer-bg: #f1f5f9;
+  --input-bg: #f8fafc;
+
+  --brand-red: #e60028;
+  --brand-red-hover: #c90022;
+  --brand-red-glow: rgba(230, 0, 40, 0.14);
+  --brand-red-subtle: rgba(230, 0, 40, 0.08);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  color-scheme: light;
 }
 
 * {
@@ -19,13 +62,33 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: var(--font-family);
+  font-family: var(--font-sans);
   background-color: var(--bg-color);
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(230, 0, 40, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-red);
 }
 
 a {
@@ -37,84 +100,126 @@ ul {
   list-style: none;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-color);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-
-/* Utilities */
+/* Container & Sections */
 .container {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 .section {
-  padding: 80px 0;
+  padding: 88px 0;
+  position: relative;
 }
 
-.text-gradient {
-  color: var(--primary-color);
+/* Typography utilities */
+.font-mono {
+  font-family: var(--font-mono);
 }
 
-.btn {
-  display: inline-block;
-  padding: 12px 32px;
-  background: var(--primary-color);
-  color: white;
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-gradient-red {
+  color: var(--brand-red);
+}
+
+/* Flat, crisp buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 8px;
+  background: var(--brand-red);
+  color: #ffffff;
+  font-family: var(--font-display);
   font-weight: 600;
+  font-size: 0.94rem;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
-  border: 1px solid var(--primary-color);
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border-radius: 0px;
+  border: 1px solid var(--brand-red);
+  transition: background var(--transition-fast), opacity var(--transition-fast);
 }
 
-.btn:hover {
-  background: transparent;
-  color: white;
-  border-color: white;
-  transform: translateY(-1px);
+.btn-primary:hover {
+  background: var(--brand-red-hover);
 }
 
-.card {
-  background: transparent;
-  border: 1px solid var(--border-color);
-  padding: 35px;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
-  border-radius: 0px;
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.94rem;
+  cursor: pointer;
+  border: 1px solid var(--surface-border-strong);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
 }
 
-.card:hover {
-  border-color: var(--primary-color);
+.btn-secondary:hover {
+  border-color: var(--brand-red);
+  background: var(--brand-red-subtle);
+}
+
+/* Flat card utility */
+.app-window {
   background: var(--surface-color);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  overflow: hidden;
 }
 
-@media (max-width: 768px) {
-  .section {
-    padding: 60px 0;
-  }
+/* Smooth flat hover animations for all cards */
+.interactive-card {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, background-color 0.22s ease;
+}
 
+.interactive-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-red) !important;
+}
+
+.interactive-card img {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.interactive-card:hover img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-card,
+  .interactive-card img {
+    transition: none !important;
+  }
+  .interactive-card:hover,
+  .interactive-card:hover img {
+    transform: none !important;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .section {
+    padding: 64px 0;
+  }
+}
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
   .desktop-menu {
     display: none !important;
   }
-
   .mobile-toggle {
-    display: block !important;
+    display: flex !important;
   }
 }
